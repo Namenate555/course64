@@ -183,7 +183,6 @@
     <button class="hbtn gold" onclick="exportExcel()">⬇ Excel</button>
     <button class="hbtn gold" onclick="exportWord()">⬇ Word</button>
     <button class="hbtn" onclick="submitCentral()" title="ส่งสำเนาข้อมูลรายวิชานี้เข้าระบบกลางของหน่วยงาน">☁ ส่งเข้าระบบกลาง</button>
-    <button class="hbtn" onclick="openInbox()" title="ดูรายการรายวิชาที่ส่งเข้าระบบกลาง (แอดมินเห็นทั้งหมด)">📥 รายการที่ส่งเข้ามา</button>
   </div>
 </header>
 
@@ -406,21 +405,6 @@
     </div>
     <div id="libwarn"></div>
     <div id="liblist" class="lib-list"></div>
-  </div>
-</div>
-
-<div class="modal-overlay" id="inboxmodal" onclick="if(event.target===this)closeInbox()">
-  <div class="modal" style="max-width:860px">
-    <div class="modal-head">
-      <h2>📥 รายการที่ส่งเข้าระบบกลาง</h2>
-      <button class="modal-x" onclick="closeInbox()">×</button>
-    </div>
-    <p class="sub" id="inboxsub" style="margin:0 0 12px">กำลังเชื่อมต่อระบบกลาง…</p>
-    <div class="lib-actions" style="margin-bottom:10px">
-      <button class="lib-btn" onclick="renderInbox()">🔄 รีเฟรช</button>
-      <button class="lib-btn" onclick="openInboxTab()">↗ เปิดรายการในแท็บใหม่</button>
-    </div>
-    <div id="inboxwrap"><div class="lib-empty">กำลังโหลด…</div></div>
   </div>
 </div>
 
@@ -816,20 +800,16 @@ function delPLO(i){CFG.plos.splice(i,1);renderPLO();}
    SAVE / LOAD
    ========================================================= */
 /* =========================================================
-   ส่งเข้าระบบกลาง + ดูรายการที่ส่งเข้ามา
+   ส่งเข้าระบบกลาง (form POST → เปิดแท็บใหม่ ไม่ติด CORS)
    ========================================================= */
-function getCentralUrl(ask){
+function submitCentral(){
   let url=CENTRAL_URL;
   if(!url){try{url=localStorage.getItem('central_url')||'';}catch(e){}}
-  if(!url&&ask){
+  if(!url){
     url=(prompt('วาง URL ระบบกลาง (Apps Script ลงท้ายด้วย /exec) ที่แอดมินให้มา:')||'').trim();
-    if(url){try{localStorage.setItem('central_url',url);}catch(e){}}
+    if(!url){toast('ยังไม่ได้ตั้งค่า URL ระบบกลาง');return;}
+    try{localStorage.setItem('central_url',url);}catch(e){}
   }
-  return url;
-}
-function submitCentral(){
-  const url=getCentralUrl(true);
-  if(!url){toast('ยังไม่ได้ตั้งค่า URL ระบบกลาง');return;}
   if(!/macros\/s\/.+\/exec/.test(url) && !confirm('URL อาจไม่ถูกต้อง (ปกติลงท้ายด้วย /exec) ต้องการส่งต่อไปหรือไม่?'))return;
   if(!confirm('ส่งสำเนาข้อมูลรายวิชา “'+(state.meta.code||'-')+' '+(state.meta.name||'')+'” เข้าระบบกลาง?\n(ระบบจะบันทึกพร้อมอีเมลผู้ส่งของคุณ)'))return;
   const payload=JSON.stringify({_app:'course-detail-aunqa',_v:2,submittedAt:new Date().toISOString(),state,plos:CFG.plos});
@@ -840,71 +820,6 @@ function submitCentral(){
   toast('กำลังส่งเข้าระบบกลาง… ดูผลในแท็บใหม่');
 }
 function resetCentralUrl(){try{localStorage.removeItem('central_url');}catch(e){}toast('ล้าง URL ระบบกลางแล้ว');}
-
-// อ่านข้อมูลข้ามโดเมนแบบ JSONP (ไม่ติด CORS)
-function jsonp(url,params){
-  return new Promise((resolve,reject)=>{
-    const cb='__cb'+Date.now()+Math.floor(Math.random()*1e4);
-    const q=Object.keys(params).map(k=>encodeURIComponent(k)+'='+encodeURIComponent(params[k])).join('&');
-    const sep=url.indexOf('?')>=0?'&':'?';
-    const s=document.createElement('script');
-    const timer=setTimeout(()=>{cleanup();reject(new Error('timeout'));},20000);
-    function cleanup(){clearTimeout(timer);try{delete window[cb];}catch(e){window[cb]=undefined;}if(s.parentNode)s.parentNode.removeChild(s);}
-    window[cb]=d=>{cleanup();resolve(d);};
-    s.onerror=()=>{cleanup();reject(new Error('network'));};
-    s.src=url+sep+q+'&callback='+cb;
-    document.body.appendChild(s);
-  });
-}
-let INBOX_CACHE=[];
-function openInbox(){
-  const url=getCentralUrl(true);
-  if(!url){toast('ยังไม่ได้ตั้งค่า URL ระบบกลาง');return;}
-  $('inboxmodal').classList.add('show');
-  renderInbox();
-}
-function closeInbox(){$('inboxmodal').classList.remove('show');}
-function openInboxTab(){
-  const url=getCentralUrl(false);if(!url)return;
-  window.open(url+(url.indexOf('?')>=0?'&':'?')+'action=inbox','_blank');
-}
-async function renderInbox(){
-  const url=getCentralUrl(false);if(!url)return;
-  $('inboxsub').textContent='กำลังเชื่อมต่อระบบกลาง…';
-  $('inboxwrap').innerHTML='<div class="lib-empty">กำลังโหลด…</div>';
-  try{
-    const res=await jsonp(url,{action:'list'});
-    if(!res||!res.ok){throw new Error((res&&res.error)||'โหลดไม่สำเร็จ');}
-    INBOX_CACHE=res.items||[];
-    $('inboxsub').innerHTML='ผู้ใช้: <b>'+esc(res.you||'')+'</b> '+(res.isAdmin?'<span class="pill-mini" style="background:var(--gold-l);color:var(--gold)">แอดมิน — เห็นทุกคน</span>':'<span class="pill-mini">เห็นเฉพาะของคุณ</span>')+' · ทั้งหมด '+(res.count||0)+' รายการ';
-    if(!INBOX_CACHE.length){$('inboxwrap').innerHTML='<div class="lib-empty">ยังไม่มีข้อมูลที่ส่งเข้ามา</div>';return;}
-    $('inboxwrap').innerHTML='<div class="tbl-scroll" style="max-height:60vh"><table>'+
-      '<thead><tr><th>เวลา</th><th>ผู้ส่ง</th><th>รหัสวิชา</th><th>ชื่อวิชา</th><th>ภาค/ปี</th><th>เกณฑ์</th><th>นิสิต</th><th>การทำงาน</th></tr></thead><tbody>'+
-      INBOX_CACHE.map((r,i)=>{
-        const when=r.time?new Date(r.time).toLocaleString('th-TH'):'';
-        return '<tr><td>'+esc(when)+'</td><td>'+esc(r.email)+'</td><td>'+esc(r.code)+'</td><td>'+esc(r.name)+'</td><td>'+esc(r.term)+' '+esc(r.year)+'</td><td>F&lt;'+(r.scheme==='F40'?'40':'50')+'</td><td style="text-align:center">'+(r.nStu||0)+'</td>'+
-          '<td><button class="lib-btn load" onclick="loadFromCentral('+i+')">โหลดเข้าเว็บ</button> '+
-          '<a class="lib-btn" href="'+esc(r.fileUrl)+'" target="_blank" style="text-decoration:none">ไฟล์</a></td></tr>';
-      }).join('')+'</tbody></table></div>';
-  }catch(err){
-    $('inboxsub').textContent='เชื่อมต่อจากในเว็บไม่สำเร็จ';
-    $('inboxwrap').innerHTML='<div class="note-box">ดึงรายการจากในเว็บไม่ได้ (อาจยังไม่ได้เข้าสู่ระบบ Google หรือเบราว์เซอร์บล็อกคุกกี้บุคคลที่สาม)<br>กรุณากด <b>“↗ เปิดรายการในแท็บใหม่”</b> ด้านบนเพื่อดูรายการแทน แล้วดาวน์โหลดไฟล์มาเปิดด้วยปุ่ม “📂 เปิดไฟล์”</div>';
-  }
-}
-async function loadFromCentral(i){
-  const r=INBOX_CACHE[i];if(!r)return;
-  const url=getCentralUrl(false);if(!url)return;
-  toast('กำลังโหลด '+(r.code||'')+'…');
-  try{
-    const res=await jsonp(url,{action:'get',fileId:r.fileId});
-    if(!res||!res.ok)throw new Error((res&&res.error)||'โหลดไม่สำเร็จ');
-    const o=JSON.parse(res.payload);
-    applyState(o.state||freshState(), o.plos||null);
-    closeInbox();go('p-pre');toast('โหลดรายวิชา '+(r.code||'')+' เข้าเว็บแล้ว');
-  }catch(err){
-    toast('โหลดไม่สำเร็จ — ลองเปิดไฟล์จาก Drive แทน');
-  }
-}
 
 function freshState(){return {
   scheme:'F50',
