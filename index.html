@@ -183,6 +183,7 @@
     <button class="hbtn gold" onclick="exportExcel()">⬇ Excel</button>
     <button class="hbtn gold" onclick="exportWord()">⬇ Word</button>
     <button class="hbtn" onclick="submitCentral()" title="ส่งสำเนาข้อมูลรายวิชานี้เข้าระบบกลางของหน่วยงาน">☁ ส่งเข้าระบบกลาง</button>
+    <button class="hbtn" onclick="openInbox()" title="ดูรายการรายวิชาที่ส่งเข้าระบบกลาง (แอดมินเห็นทั้งหมด)">📥 รายการที่ส่งเข้ามา</button>
   </div>
 </header>
 
@@ -229,15 +230,29 @@
     </div>
 
     <div class="card">
-      <h2>แนวทางจำแนกกิจกรรมการเรียนรู้ (สำหรับ PostSemester)</h2>
+      <h2>แนวทางจำแนกกิจกรรม/หัวข้อ (สำหรับ PostSemester)</h2>
       <div class="tbl-scroll">
         <table>
-          <thead><tr><th>ประเภท</th><th>ความหมายโดยย่อ</th></tr></thead>
+          <thead><tr><th>หัวข้อ</th><th>ความหมายโดยย่อ</th></tr></thead>
           <tbody>
-            <tr><td><b>ที่นิสิตมีส่วนร่วม</b></td><td>นิสิตมีบทบาทในการตัดสินใจ วางแผน แลกเปลี่ยนความคิด ทำงานร่วมกับผู้อื่น หรือรับผิดชอบการเรียนรู้ของตนเอง (ไม่ใช่เพียงรับฟัง)</td></tr>
             <tr><td><b>Active Learning</b></td><td>นิสิตลงมือปฏิบัติ คิดวิเคราะห์ ประยุกต์ใช้ความรู้ แก้ปัญหา สร้างข้อสรุป หรือสะท้อนการเรียนรู้</td></tr>
             <tr><td><b>Life-long Learning</b></td><td>ส่งเสริมให้นิสิตค้นคว้า ประเมินความน่าเชื่อถือของข้อมูล และเรียนรู้ด้วยตนเองอย่างต่อเนื่อง</td></tr>
             <tr><td><b>Innovation/Entrepreneurship</b></td><td>นิสิตสร้างแนวคิด วิธีการ ชิ้นงาน หรือแนวทางแก้ปัญหาใหม่ รวมถึงพิจารณาคุณค่า ผู้ใช้ ต้นทุน (ใช้เฉพาะรายวิชาที่บริบทเหมาะสม)</td></tr>
+            <tr><td><b>Test Blueprint</b></td><td>ผังข้อสอบที่เชื่อมโยงข้อสอบแต่ละข้อกับ CLO และระดับ Bloom เพื่อยืนยันว่าการวัดผลครอบคลุมและสอดคล้องกับสัดส่วนคะแนน</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Curriculum Mapping (Cur. Map): สี่เหลี่ยมทึบ / สี่เหลี่ยมโปร่ง</h2>
+      <p class="sub">ใช้เลือกในคอลัมน์ Cur.Map ของตาราง CLO — บอกระดับความรับผิดชอบของรายวิชาต่อ PLO นั้น</p>
+      <div class="tbl-scroll">
+        <table>
+          <thead><tr><th>สัญลักษณ์</th><th>ความหมาย</th><th>เมื่อใดควรเลือก</th></tr></thead>
+          <tbody>
+            <tr><td><b>▪️ สี่เหลี่ยมทึบ</b></td><td>รายวิชารับผิดชอบ PLO นั้นเป็นหลัก (Major responsibility)</td><td>เมื่อรายวิชาจัดการเรียนการสอนและการประเมินที่พัฒนา PLO นั้นอย่างชัดเจนและเป็นสาระสำคัญ</td></tr>
+            <tr><td><b>▫️ สี่เหลี่ยมโปร่ง</b></td><td>รายวิชารับผิดชอบ PLO นั้นเป็นรอง/สนับสนุน (Minor responsibility)</td><td>เมื่อรายวิชาช่วยเสริมหรือสนับสนุน PLO นั้นบางส่วน แต่ไม่ใช่ความรับผิดชอบหลัก</td></tr>
           </tbody>
         </table>
       </div>
@@ -282,8 +297,8 @@
         <table id="clotable">
           <thead><tr>
             <th>#</th><th style="min-width:150px">PLO No.</th><th style="min-width:160px">ด้าน TQF (อัตโนมัติ)</th>
-            <th style="min-width:230px">คำอธิบาย PLO (อัตโนมัติ)</th><th>Cur.Map</th><th>CLO No.</th>
-            <th style="min-width:200px">รายละเอียด CLO</th><th style="min-width:130px">CLO/PLO สอดคล้อง</th>
+            <th style="min-width:230px">คำอธิบาย PLO (อัตโนมัติ)</th><th title="▪️ ทึบ = รับผิดชอบหลัก · ▫️ โปร่ง = รับผิดชอบรอง">Cur.Map<br>(▪️ / ▫️)</th><th>CLO No.</th>
+            <th style="min-width:200px">รายละเอียด CLO</th><th style="min-width:140px">CLO/PLO สอดคล้องกับ Curriculum Mapping</th>
             <th style="min-width:180px">Bloom's Taxonomy</th><th style="min-width:150px">Level of Bloom</th>
             <th style="min-width:160px">กลยุทธ์การสอน</th><th style="min-width:160px">วิธีการประเมิน</th>
             <th style="min-width:150px">เครื่องมือประเมิน</th><th style="min-width:90px">สัดส่วน (%)</th>
@@ -408,6 +423,21 @@
   </div>
 </div>
 
+<div class="modal-overlay" id="inboxmodal" onclick="if(event.target===this)closeInbox()">
+  <div class="modal" style="max-width:860px">
+    <div class="modal-head">
+      <h2>📥 รายการที่ส่งเข้าระบบกลาง</h2>
+      <button class="modal-x" onclick="closeInbox()">×</button>
+    </div>
+    <p class="sub" id="inboxsub" style="margin:0 0 12px">กำลังเชื่อมต่อระบบกลาง…</p>
+    <div class="lib-actions" style="margin-bottom:10px">
+      <button class="lib-btn" onclick="renderInbox()">🔄 รีเฟรช</button>
+      <button class="lib-btn" onclick="openInboxTab()">↗ เปิดรายการในแท็บใหม่</button>
+    </div>
+    <div id="inboxwrap"><div class="lib-empty">กำลังโหลด…</div></div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 <footer>ระบบกรอกรายละเอียดรายวิชาเพื่อจัดทำ SAR (AUN-QA v4.0) · ข้อมูลทั้งหมดอยู่ในเครื่องของคุณ บันทึกเป็นไฟล์ .json เพื่อทำงานต่อ</footer>
 
@@ -467,10 +497,10 @@ let state = {
   gradeCrit:{'A':'','B+':'','B':'','C+':'','C':'','D+':'','D':'','F':''},
   students:[blankStudent(),blankStudent()],
   post:{note:'', acts:{
-    'ที่นิสิตมีส่วนร่วม':{has:'',detail:'',method:'',problem:'',improve:''},
     'Active Learning':{has:'',detail:'',method:'',problem:'',improve:''},
     'LifeLong Learning':{has:'',detail:'',method:'',problem:'',improve:''},
-    'Innovation/Entrepreneurship':{has:'',detail:'',method:'',problem:'',improve:''}
+    'Innovation/Entrepreneurship':{has:'',detail:'',method:'',problem:'',improve:''},
+    'Test Blueprint':{has:'',detail:'',method:'',problem:'',improve:''}
   }, rows:{}}
 };
 let cloSeq=0; state.clos.forEach(c=>c._id=cloSeq++);
@@ -800,16 +830,20 @@ function delPLO(i){CFG.plos.splice(i,1);renderPLO();}
    SAVE / LOAD
    ========================================================= */
 /* =========================================================
-   ส่งเข้าระบบกลาง (form POST → เปิดแท็บใหม่ ไม่ติด CORS)
+   ส่งเข้าระบบกลาง + ดูรายการที่ส่งเข้ามา
    ========================================================= */
-function submitCentral(){
+function getCentralUrl(ask){
   let url=CENTRAL_URL;
   if(!url){try{url=localStorage.getItem('central_url')||'';}catch(e){}}
-  if(!url){
+  if(!url&&ask){
     url=(prompt('วาง URL ระบบกลาง (Apps Script ลงท้ายด้วย /exec) ที่แอดมินให้มา:')||'').trim();
-    if(!url){toast('ยังไม่ได้ตั้งค่า URL ระบบกลาง');return;}
-    try{localStorage.setItem('central_url',url);}catch(e){}
+    if(url){try{localStorage.setItem('central_url',url);}catch(e){}}
   }
+  return url;
+}
+function submitCentral(){
+  const url=getCentralUrl(true);
+  if(!url){toast('ยังไม่ได้ตั้งค่า URL ระบบกลาง');return;}
   if(!/macros\/s\/.+\/exec/.test(url) && !confirm('URL อาจไม่ถูกต้อง (ปกติลงท้ายด้วย /exec) ต้องการส่งต่อไปหรือไม่?'))return;
   if(!confirm('ส่งสำเนาข้อมูลรายวิชา “'+(state.meta.code||'-')+' '+(state.meta.name||'')+'” เข้าระบบกลาง?\n(ระบบจะบันทึกพร้อมอีเมลผู้ส่งของคุณ)'))return;
   const payload=JSON.stringify({_app:'course-detail-aunqa',_v:2,submittedAt:new Date().toISOString(),state,plos:CFG.plos});
@@ -821,6 +855,71 @@ function submitCentral(){
 }
 function resetCentralUrl(){try{localStorage.removeItem('central_url');}catch(e){}toast('ล้าง URL ระบบกลางแล้ว');}
 
+// อ่านข้อมูลข้ามโดเมนแบบ JSONP (ไม่ติด CORS)
+function jsonp(url,params){
+  return new Promise((resolve,reject)=>{
+    const cb='__cb'+Date.now()+Math.floor(Math.random()*1e4);
+    const q=Object.keys(params).map(k=>encodeURIComponent(k)+'='+encodeURIComponent(params[k])).join('&');
+    const sep=url.indexOf('?')>=0?'&':'?';
+    const s=document.createElement('script');
+    const timer=setTimeout(()=>{cleanup();reject(new Error('timeout'));},20000);
+    function cleanup(){clearTimeout(timer);try{delete window[cb];}catch(e){window[cb]=undefined;}if(s.parentNode)s.parentNode.removeChild(s);}
+    window[cb]=d=>{cleanup();resolve(d);};
+    s.onerror=()=>{cleanup();reject(new Error('network'));};
+    s.src=url+sep+q+'&callback='+cb;
+    document.body.appendChild(s);
+  });
+}
+let INBOX_CACHE=[];
+function openInbox(){
+  const url=getCentralUrl(true);
+  if(!url){toast('ยังไม่ได้ตั้งค่า URL ระบบกลาง');return;}
+  $('inboxmodal').classList.add('show');
+  renderInbox();
+}
+function closeInbox(){$('inboxmodal').classList.remove('show');}
+function openInboxTab(){
+  const url=getCentralUrl(false);if(!url)return;
+  window.open(url+(url.indexOf('?')>=0?'&':'?')+'action=inbox','_blank');
+}
+async function renderInbox(){
+  const url=getCentralUrl(false);if(!url)return;
+  $('inboxsub').textContent='กำลังเชื่อมต่อระบบกลาง…';
+  $('inboxwrap').innerHTML='<div class="lib-empty">กำลังโหลด…</div>';
+  try{
+    const res=await jsonp(url,{action:'list'});
+    if(!res||!res.ok){throw new Error((res&&res.error)||'โหลดไม่สำเร็จ');}
+    INBOX_CACHE=res.items||[];
+    $('inboxsub').innerHTML='ผู้ใช้: <b>'+esc(res.you||'')+'</b> '+(res.isAdmin?'<span class="pill-mini" style="background:var(--gold-l);color:var(--gold)">แอดมิน — เห็นทุกคน</span>':'<span class="pill-mini">เห็นเฉพาะของคุณ</span>')+' · ทั้งหมด '+(res.count||0)+' รายการ';
+    if(!INBOX_CACHE.length){$('inboxwrap').innerHTML='<div class="lib-empty">ยังไม่มีข้อมูลที่ส่งเข้ามา</div>';return;}
+    $('inboxwrap').innerHTML='<div class="tbl-scroll" style="max-height:60vh"><table>'+
+      '<thead><tr><th>เวลา</th><th>ผู้ส่ง</th><th>รหัสวิชา</th><th>ชื่อวิชา</th><th>ภาค/ปี</th><th>เกณฑ์</th><th>นิสิต</th><th>การทำงาน</th></tr></thead><tbody>'+
+      INBOX_CACHE.map((r,i)=>{
+        const when=r.time?new Date(r.time).toLocaleString('th-TH'):'';
+        return '<tr><td>'+esc(when)+'</td><td>'+esc(r.email)+'</td><td>'+esc(r.code)+'</td><td>'+esc(r.name)+'</td><td>'+esc(r.term)+' '+esc(r.year)+'</td><td>F&lt;'+(r.scheme==='F40'?'40':'50')+'</td><td style="text-align:center">'+(r.nStu||0)+'</td>'+
+          '<td><button class="lib-btn load" onclick="loadFromCentral('+i+')">โหลดเข้าเว็บ</button> '+
+          '<a class="lib-btn" href="'+esc(r.fileUrl)+'" target="_blank" style="text-decoration:none">ไฟล์</a></td></tr>';
+      }).join('')+'</tbody></table></div>';
+  }catch(err){
+    $('inboxsub').textContent='เชื่อมต่อจากในเว็บไม่สำเร็จ';
+    $('inboxwrap').innerHTML='<div class="note-box">ดึงรายการจากในเว็บไม่ได้ (อาจยังไม่ได้เข้าสู่ระบบ Google หรือเบราว์เซอร์บล็อกคุกกี้บุคคลที่สาม)<br>กรุณากด <b>“↗ เปิดรายการในแท็บใหม่”</b> ด้านบนเพื่อดูรายการแทน แล้วดาวน์โหลดไฟล์มาเปิดด้วยปุ่ม “📂 เปิดไฟล์”</div>';
+  }
+}
+async function loadFromCentral(i){
+  const r=INBOX_CACHE[i];if(!r)return;
+  const url=getCentralUrl(false);if(!url)return;
+  toast('กำลังโหลด '+(r.code||'')+'…');
+  try{
+    const res=await jsonp(url,{action:'get',fileId:r.fileId});
+    if(!res||!res.ok)throw new Error((res&&res.error)||'โหลดไม่สำเร็จ');
+    const o=JSON.parse(res.payload);
+    applyState(o.state||freshState(), o.plos||null);
+    closeInbox();go('p-pre');toast('โหลดรายวิชา '+(r.code||'')+' เข้าเว็บแล้ว');
+  }catch(err){
+    toast('โหลดไม่สำเร็จ — ลองเปิดไฟล์จาก Drive แทน');
+  }
+}
+
 function freshState(){return {
   scheme:'F50',
   meta:{term:'ภาคต้น',year:2569,code:'',name:'',credits:''},
@@ -829,13 +928,13 @@ function freshState(){return {
   gradeCrit:{'A':'','B+':'','B':'','C+':'','C':'','D+':'','D':'','F':''},
   students:[blankStudent(),blankStudent()],
   post:{note:'',acts:{
-    'ที่นิสิตมีส่วนร่วม':{has:'',detail:'',method:'',problem:'',improve:''},
     'Active Learning':{has:'',detail:'',method:'',problem:'',improve:''},
     'LifeLong Learning':{has:'',detail:'',method:'',problem:'',improve:''},
-    'Innovation/Entrepreneurship':{has:'',detail:'',method:'',problem:'',improve:''}
+    'Innovation/Entrepreneurship':{has:'',detail:'',method:'',problem:'',improve:''},
+    'Test Blueprint':{has:'',detail:'',method:'',problem:'',improve:''}
   },rows:{}}
 };}
-const ACT_KEYS=['ที่นิสิตมีส่วนร่วม','Active Learning','LifeLong Learning','Innovation/Entrepreneurship'];
+const ACT_KEYS=['Active Learning','LifeLong Learning','Innovation/Entrepreneurship','Test Blueprint'];
 function clone(x){return JSON.parse(JSON.stringify(x))}
 function updateCourseTag(){
   const m=state.meta;const nm=[m.code,m.name].filter(Boolean).join(' ');
@@ -969,10 +1068,10 @@ function loadExample(){
     C('PLO 7','▪️','7.2','จำแนกแบคทีเรียด้วยวิธีปฏิบัติมาตรฐาน (สอบ Spot test)',COG,'Understand','อธิบาย/สาธิต/ฝึกปฏิบัติ','การสอบ Spot test','ข้อสอบ Spot test',13)
   ];
   s.gradeCrit={'A':'80 - 100','B+':'75 – 79','B':'70 – 74','C+':'60 – 69','C':'50 – 59','D+':'45 – 49','D':'40 – 44','F':'<40'};
-  s.post.acts['ที่นิสิตมีส่วนร่วม']={has:'มี',detail:'ความรู้จากบรรยายสู่ห้องแลบ นิสิตเรียนเนื้อหาเบื้องต้นของแบคทีเรียกลุ่มต่างๆ แล้วลงมือปฏิบัติจริงในห้องแลบ',method:'ประเมินจากคะแนนรายงานของอาจารย์ผู้สอนแต่ละคน',problem:'-',improve:'-'};
   s.post.acts['Active Learning']={has:'มี',detail:'งานมอบหมายให้ถ่ายทอดความรู้เกี่ยวกับแบคทีเรียออกมาเป็น infographic ภายในกระดาษแผ่นเดียว',method:'ประเมินจากคะแนนงานมอบหมายโดยอาจารย์ที่รับผิดชอบ',problem:'-',improve:'-'};
   s.post.acts['LifeLong Learning']={has:'มี',detail:'การเขียนรายงานผลการทดลองที่ต้องค้นคว้าเพิ่มเติมเรื่องประโยชน์/โทษของแบคทีเรียต่อมนุษย์ สัตว์ และสิ่งแวดล้อม',method:'ประเมินจากรายงานในส่วนของอภิปรายผลการทดลอง',problem:'-',improve:'-'};
   s.post.acts['Innovation/Entrepreneurship']={has:'ไม่มี',detail:'-',method:'-',problem:'-',improve:'-'};
+  s.post.acts['Test Blueprint']={has:'มี',detail:'จัดทำผังข้อสอบเชื่อมโยงข้อสอบแต่ละข้อกับ CLO และระดับ Bloom',method:'ตรวจสอบความครอบคลุมของข้อสอบเทียบกับสัดส่วนคะแนนของแต่ละ CLO',problem:'-',improve:'-'};
   const exStu=[
     ['67030035','นางสาว กฤตติณันท์ แก้วดี',[0.92,0.96,26.36,2.06,8.51,'',2.73,1.0,1.0,5.3]],
     ['67030036','',[0.92,0.85,26.65,2.25,7.58,'',2.55,1.0,0.85,4.3]],
