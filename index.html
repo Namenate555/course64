@@ -111,13 +111,12 @@
   .post-act{display:grid;grid-template-columns:200px 90px 1fr;gap:10px;align-items:start;padding:12px 0;border-bottom:1px dashed var(--line)}
   .act-extra{grid-column:1 / -1;margin:6px 0 2px;padding:12px 14px;background:var(--gold-l);border:1px solid #e6d3a3;border-radius:8px}
   .act-extra .ex-lbl{font-size:12.5px;font-weight:700;color:#6a4e10;margin-bottom:8px}
-  .chk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:8px;margin-bottom:10px}
-  .chk{display:flex;align-items:flex-start;gap:8px;background:#fff;border:1px solid var(--line);border-radius:9px;
-    padding:8px 12px;font-size:12.5px;line-height:1.35;cursor:help;transition:.12s;
-    white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+  .chk-grid{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .chk{flex:1 1 210px;min-width:0;position:relative;background:#fff;border:1px solid var(--line);border-radius:8px;
+    padding:8px 12px 8px 34px;font-size:12.5px;line-height:1.4;cursor:help;transition:.12s;
+    overflow-wrap:break-word;word-break:break-word}
   .chk:hover{border-color:var(--gold);background:#fffdf6}
-  .chk input{cursor:pointer;margin:2px 0 0;flex:0 0 auto}
-  .chk span{flex:1;min-width:0}
+  .chk input{position:absolute;left:11px;top:9px;margin:0;cursor:pointer}
   .ex-ev{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font-family:inherit;font-size:13px;background:#fff}
   .post-act .lbl{font-weight:600;color:var(--ink-soft);font-size:13.5px;padding-top:8px}
   @media(max-width:860px){.g2,.g3,.g4{grid-template-columns:1fr}.post-act{grid-template-columns:1fr}}
